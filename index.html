@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta name="robots" content="noindex,follow">
-<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'sha256-XD1qZYWx43ZUc2isL2KEFDF9b94k8S7HOYAb2Xs0lPI='; style-src 'sha256-Z8e5w/UBVj5fxM8VEgBZbQOW/m6S+uGoDsS6lzebqn0='; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="lingua-release" content="2488198edf00">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lingua Expert — английский для твоего будущего</title>
 <meta name="description" content="Курсы английского для учеников и учителей. Пройдите бесплатный урок о Лондоне, потренируйте диалоги и возьмите готовый план занятия.">
@@ -11,42 +12,645 @@
 <link rel="canonical" href="https://lingua-expert.ru/">
 <meta property="og:title" content="Lingua Expert — английский для твоего будущего">
 <meta property="og:description" content="Начните с короткой прогулки по Лондону. Четыре задания и подсказки без регистрации.">
-<meta property="og:image" content="https://mojahed-the-gamer.github.io/lingua-expert-london/assets/london.webp">
+<meta property="og:image" content="https://lingua-expert.ru/assets/london-642c349551.webp">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<link rel="icon" type="image/png" href="assets/favicon-48.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/london.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="base.css" crossorigin="anonymous" integrity="sha384-m/pQZ8pgiGiK7VXRABrY3RFxC0AT5lVFmuxPiw8iBqceiQdqC64bNA4sz+461d6z">
-<link rel="stylesheet" href="finish.css" crossorigin="anonymous" integrity="sha384-tXo99tztwxF92e40fN4GyrLRD4MBfG9jUFU46aZ1s0QdCzxArwd4oFwjWovcH8AF">
-<script defer src="home.js" crossorigin="anonymous" integrity="sha384-Pl8KliGi5z/nBWr2dxnuChIexH/AEhpYGdg52Zg0PLJzf6ZOiB8Yg2jpWFfjLJd6"></script>
+<style>:root { --ink: #07162f; --navy: #061a3b; --navy-2: #092655; --cobalt: #0a57e8; --cobalt-2: #0647c9; --coral: #ff6256; --mint: #35bb91; --mint-dark: #08795a; --sun: #ffc42e; --paper: #ffffff; --cloud: #f5f8fc; --sky: #edf5ff; --line: #dce3ed; --line-strong: #b9c5d5; --muted: #647086; --danger: #d83d3d; --success-surface: #effbf6; --warning-surface: #fff8e6; --shadow-sm: 0 2px 8px rgb(7 22 47 / 8%); --shadow-md: 0 12px 28px rgb(7 22 47 / 12%); --sidebar-width: 206px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0px; min-width: 0px; background: var(--paper); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.45; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, h4, p { margin-top: 0px; }
+h1, h2, h3, h4, strong { letter-spacing: 0px; }
+h1 { line-height: 1.04; }
+h2, h3 { line-height: 1.18; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: rgba(10, 87, 232, 0.3) solid 3px; outline-offset: 2px; }
+.skip-link { position: fixed; z-index: 1000; top: 8px; left: 8px; padding: 10px 14px; background: var(--paper); border: 1px solid var(--cobalt); transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0px); }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0px !important; margin: -1px !important; overflow: hidden !important; clip: rect(0px, 0px, 0px, 0px) !important; white-space: nowrap !important; border: 0px !important; }
+.button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 11px 18px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 700; cursor: pointer; transition: background-color 160ms, border-color 160ms, transform 160ms; }
+.button:hover { border-color: var(--cobalt); }
+.button:active { transform: translateY(1px); }
+.button-primary { border-color: var(--cobalt); background: var(--cobalt); color: var(--paper); }
+.button-primary:hover { border-color: var(--cobalt-2); background: var(--cobalt-2); }
+.status { display: inline-flex; align-items: center; gap: 6px; width: max-content; max-width: 100%; padding: 5px 9px; border-radius: 999px; background: var(--cloud); color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.status::before { content: ""; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: currentcolor; }
+.public-site { min-height: 100vh; }
+.public-header { position: sticky; z-index: 50; top: 0px; min-height: 72px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 30px; padding: 0px clamp(28px, 3.2vw, 52px); border-bottom: 1px solid rgba(220, 227, 237, 0.7); background: rgba(255, 255, 255, 0.96); }
+.public-brand, .portal-brand { display: inline-flex; align-items: center; gap: 11px; font-size: 22px; font-weight: 900; }
+.brand-logo { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.public-brand-logo { width: 168px; }
+.public-nav { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 2.25vw, 36px); font-size: 14px; font-weight: 650; }
+.public-nav a, .header-link { position: relative; padding: 25px 0px 22px; }
+.public-nav a[aria-current="page"]::after { content: ""; position: absolute; right: 0px; bottom: 17px; left: 0px; height: 2px; background: var(--cobalt); }
+.public-header-actions { display: flex; align-items: center; gap: 14px; }
+.hero-actions, .role-entry-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-bottom: 16px; }
+.hero-actions .button { min-width: 330px; min-height: 54px; }
+.public-footer { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px clamp(28px, 4.8vw, 82px); background: var(--ink); color: var(--paper); font-size: 14px; }
+.footer-brand-block { display: flex; align-items: center; gap: 18px; }
+.footer-brand { display: inline-flex; flex: 0 0 auto; }
+.footer-brand-logo { width: 164px; border-radius: 7px; }
+@media (max-width: 1320px) {:root { --sidebar-width: 180px; }
+.public-nav { gap: 20px; }
+.public-header { gap: 24px; }}
+@media (max-width: 1080px) {.public-header { grid-template-columns: auto auto; }
+.public-nav { display: none; }
+.public-header-actions { justify-self: end; }}
+@media (max-width: 760px) {body { overscroll-behavior-y: contain; }
+.public-header { min-height: 66px; padding: max(8px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 8px max(18px, env(safe-area-inset-left)); }
+.public-brand { font-size: 19px; }
+.public-brand-logo { width: 136px; }
+.public-header-actions .button { min-height: 40px; padding: 8px 11px; font-size: 13px; }
+.hero-actions .button { width: 100%; min-width: 0px; }
+.public-footer { align-items: flex-start; flex-direction: column; padding-inline: 22px; }
+.footer-brand-block { align-items: flex-start; flex-direction: column; gap: 10px; }}
+@media (display-mode: standalone) {html, body { min-height: 100%; background: var(--cloud); }
+.portal, .public-site { min-height: 100dvh; }}
+@media (prefers-reduced-motion: reduce) {*, ::before, ::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }}
+@media (max-width: 700px) {.public-header-actions > .button-primary { display: none; }}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex="-1"]:focus-visible { outline: rgb(6, 29, 70) solid 3px; outline-offset: 3px; box-shadow: rgb(255, 255, 255) 0px 0px 0px 2px; }
+@media (prefers-reduced-motion: reduce) {html { scroll-behavior: auto !important; }
+*, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }}
+.public-brand-logo-dark { display: none; }
+.public-site .public-nav a:focus-visible, .public-site .public-mobile-menu a:focus-visible, .public-site .public-mobile-menu summary:focus-visible { outline: rgb(158, 233, 211) solid 3px; outline-offset: 2px; box-shadow: rgb(7, 29, 62) 0px 0px 0px 2px; }
+@media (min-width: 1100px) {.public-site { --public-rail-width: 218px; }
+.public-site > .public-header { position: fixed; inset: 0px auto 0px 0px; z-index: 80; width: var(--public-rail-width); min-height: 0px; height: 100dvh; padding: 24px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 24px; overflow-y: auto; color: rgb(255, 255, 255); background: rgb(7, 29, 62); border: 0px; }
+.public-site > main, .public-site > .public-footer { margin-left: var(--public-rail-width); }
+.public-site .public-nav { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.public-site .public-brand-logo-light { display: none; }
+.public-site .public-brand-logo-dark { display: block; }
+.public-site .public-nav a { padding: 11px 12px; border-radius: 8px; line-height: 1.3; }
+.public-site .public-nav a:hover, .public-site .public-nav a[aria-current="page"] { color: rgb(255, 255, 255); background: rgb(33, 70, 115); }
+.public-site .public-nav a[aria-current="page"]::after { display: none; }
+.public-site .public-header-actions { display: grid; justify-items: stretch; gap: 9px; margin-top: auto; }
+.public-site .public-header-actions .button { white-space: normal; text-align: center; }
+.public-site .public-mobile-menu { display: none; }}
+@media (width < 1100px) {#main-content { scroll-margin-top: 76px; }
+#academy-preview, #how-it-works { scroll-margin-top: 76px; }
+.public-site > .public-header { position: sticky; top: 0px; z-index: 80; display: flex; justify-content: space-between; min-height: 68px; padding: 10px 18px; background: rgb(255, 255, 255); }
+.public-site .public-nav, .public-site .public-header-actions { display: none; }
+.public-mobile-menu { display: block; margin-left: auto; }
+.public-mobile-menu summary { display: grid; place-items: center; width: 46px; height: 46px; list-style: none; border: 1px solid rgb(190, 208, 229); border-radius: 8px; color: rgb(7, 29, 62); background: rgb(241, 246, 253); cursor: pointer; font-size: 26px; line-height: 1; }
+.public-mobile-menu summary::-webkit-details-marker { display: none; }
+.public-mobile-menu[open] summary { background: rgb(219, 234, 254); }
+.public-mobile-panel { position: absolute; z-index: 1; top: 100%; right: 0px; left: 0px; max-height: calc(100dvh - 68px - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); color: rgb(255, 255, 255); background: rgb(7, 29, 62); box-shadow: rgba(7, 22, 47, 0.27) 0px 16px 24px; }
+.public-mobile-menu nav { display: grid; gap: 2px; }
+.public-mobile-menu nav a { display: flex; align-items: center; min-height: 44px; padding: 9px 12px; border-radius: 7px; color: rgb(255, 255, 255); font-weight: 700; }
+.public-mobile-menu nav a:hover, .public-mobile-menu nav a:focus-visible, .public-mobile-menu nav a[aria-current="page"] { background: rgb(33, 70, 115); }
+.public-mobile-account { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 12px 0px; border-top: 1px solid rgb(73, 101, 135); color: rgb(255, 255, 255); }
+.public-mobile-account a { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 12px; border: 1px solid rgb(142, 170, 200); border-radius: 7px; color: rgb(255, 255, 255); }
+.public-mobile-account .public-account-button { display: inline-flex; width: auto; min-width: 0px; gap: 8px; color: rgb(10, 87, 232); background: rgb(255, 255, 255); padding: 9px 12px !important; }
+.public-mobile-account .public-account-button-label { display: inline; }}
+.public-site.public-home-r5 { --ink: #10233e; --navy: #071d3a; --blue: #1456dd; --mint: #a1e6ce; --coral: #f08d76; --paper: #fcfbf8; --line: #dde3e8; --muted: #526279; --rail: 208px; --display: "Bahnschrift","Segoe UI",Arial,sans-serif; --body: "Segoe UI",Arial,sans-serif; --space: 36px; --radius: 12px; font-family: var(--body); color: var(--ink); background: var(--navy); font-synthesis: none; }
+.public-site.public-home-r5 * { box-sizing: border-box; }
+.public-site.public-home-r5 { scroll-behavior: smooth; scroll-padding-top: 112px; }
+.public-site.public-home-r5 { margin: 0px; background: var(--navy); font-size: 16px; }
+.public-site.public-home-r5 h1, .public-site.public-home-r5 h2, .public-site.public-home-r5 h3, .public-site.public-home-r5 p, .public-site.public-home-r5 figure { margin: 0px; }
+.public-site.public-home-r5 h1, .public-site.public-home-r5 h2, .public-site.public-home-r5 h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; }
+.public-site.public-home-r5 h1, .public-site.public-home-r5 h2 { text-wrap: balance; }
+.public-site.public-home-r5 p { line-height: 1.55; }
+.public-site.public-home-r5 img { max-width: 100%; height: auto; display: block; }
+.public-site.public-home-r5 a { color: inherit; text-decoration: none; }
+.public-site.public-home-r5 button { font: inherit; cursor: pointer; border: 0px; }
+.public-site.public-home-r5 button, .public-site.public-home-r5 a, .public-site.public-home-r5 summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.public-site.public-home-r5 small { font-size: 12px; line-height: 1.5; }
+.public-site.public-home-r5 ::selection { background: var(--mint); color: var(--navy); }
+.public-site.public-home-r5 a:focus-visible, .public-site.public-home-r5 button:focus-visible, .public-site.public-home-r5 summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.public-site.public-home-r5 .sidebar :focus-visible, .public-site.public-home-r5 #mobile-menu :focus-visible { outline-color: var(--mint); }
+.public-site.public-home-r5 .icon { width: 23px; height: 23px; flex: 0 0 auto; }
+.public-site.public-home-r5 .arrow { width: 20px; height: 20px; flex: 0 0 auto; }
+.public-site.public-home-r5 .skip { position: fixed; top: -100px; left: 24px; padding: 14px 20px; background: white; z-index: 100; }
+.public-site.public-home-r5 .skip:focus { top: 10px; }
+.public-site.public-home-r5 .sidebar { position: fixed; inset: 0px auto 0px 0px; width: var(--rail); background: var(--navy); color: white; display: flex; flex-direction: column; overflow-y: auto; z-index: 30; scrollbar-color: #627991 var(--navy); scrollbar-width: thin; }
+.public-site.public-home-r5 .brand { display: flex; align-items: center; background: white; padding: 25px 18px; min-height: 98px; }
+.public-site.public-home-r5 .brand img { width: 174px; }
+.public-site.public-home-r5 .sidebar nav { padding: 20px 12px 24px; display: grid; gap: 4px; }
+.public-site.public-home-r5 .sidebar nav a, .public-site.public-home-r5 #mobile-menu > a { display: flex; gap: 12px; align-items: center; padding: 12px; font-size: 14px; font-weight: 500; min-height: 48px; border-radius: 7px; color: rgb(229, 237, 246); }
+.public-site.public-home-r5 .sidebar nav a .icon { color: rgb(164, 186, 211); }
+.public-site.public-home-r5 .sidebar nav a:hover, .public-site.public-home-r5 #mobile-menu > a:hover { background: rgb(23, 54, 85); }
+.public-site.public-home-r5 .sidebar nav .current, .public-site.public-home-r5 #mobile-menu .current { background: rgb(25, 60, 98); color: rgb(193, 231, 255); }
+.public-site.public-home-r5 .sidebar nav .current .icon { color: rgb(142, 221, 242); }
+.public-site.public-home-r5 .sidebar .account-actions { margin: 0px 20px; padding-top: 23px; border-top: 1px solid rgb(53, 80, 108); }
+.public-site.public-home-r5 .account-actions { display: grid; gap: 10px; }
+.public-site.public-home-r5 .account-actions small { color: rgb(192, 207, 223); text-align: center; font-size: 12px; }
+.public-site.public-home-r5 .sidebar-foot { display: flex; align-items: center; gap: 10px; padding: 28px 20px; margin-top: auto; color: rgb(182, 201, 221); font-size: 12px; }
+.public-site.public-home-r5 .sidebar-foot .icon { color: var(--mint); width: 24px; }
+.public-site.public-home-r5 .button { display: inline-flex; justify-content: center; align-items: center; gap: 13px; min-height: 48px; padding: 13px 20px; border-radius: 8px; font-size: 15px; font-weight: 600; line-height: 1.4; transition: background-color 0.16s, color 0.16s; }
+.public-site.public-home-r5 .primary { background: var(--blue); color: white; }
+.public-site.public-home-r5 .primary:hover { background: rgb(11, 68, 186); }
+.public-site.public-home-r5 .primary:active { background: rgb(7, 54, 143); }
+.public-site.public-home-r5 .mint { background: var(--mint); color: var(--navy); }
+.public-site.public-home-r5 .mint:hover { background: rgb(198, 243, 228); }
+.public-site.public-home-r5 .quiet { background: transparent; color: white; border: 1px solid rgb(110, 135, 161); }
+.public-site.public-home-r5 .quiet:hover { background: rgb(23, 54, 89); }
+.public-site.public-home-r5 .text-link { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; font-weight: 500; }
+.public-site.public-home-r5 .text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.public-site.public-home-r5 main { margin-left: var(--rail); min-width: 0px; background: var(--paper); }
+.public-site.public-home-r5 .section { padding-left: var(--space); padding-right: var(--space); }
+.public-site.public-home-r5 .concept-bar { position: sticky; top: 0px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 26px; background: var(--navy); color: rgb(231, 240, 255); font-size: 12px; letter-spacing: 0.07em; }
+.public-site.public-home-r5 .concept-bar span:first-child { display: flex; gap: 8px; align-items: center; }
+.public-site.public-home-r5 .concept-bar i { width: 5px; height: 5px; background: var(--mint); border-radius: 50%; }
+.public-site.public-home-r5 .concept-bar span:last-child { letter-spacing: 0px; font-size: 12px; color: rgb(194, 211, 230); }
+.public-site.public-home-r5 .hero { display: grid; grid-template-columns: 43% 57%; min-height: 465px; background: var(--paper); overflow: hidden; }
+.public-site.public-home-r5 .hero-copy { padding: 46px 12px 32px 42px; position: relative; z-index: 1; align-self: center; }
+.public-site.public-home-r5 h1 { font-size: clamp(46px, 4.1vw, 61px); line-height: 1.06; font-weight: 600; letter-spacing: -0.028em; }
+.public-site.public-home-r5 h1 em { font-style: normal; color: var(--blue); }
+.public-site.public-home-r5 .lead { font-size: 18px; line-height: 1.6; margin-top: 22px; max-width: 36ch; color: rgb(55, 77, 101); }
+.public-site.public-home-r5 .hero-actions { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.public-site.public-home-r5 .hero-purpose { color: var(--muted); font-size: 12px; letter-spacing: 0.01em; margin-top: 21px; }
+.public-site.public-home-r5 .hero-art { position: relative; min-height: 465px; }
+.public-site.public-home-r5 .hero-art > img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 56% 48%; }
+.public-site.public-home-r5 .hero-art::after { content: ""; position: absolute; inset: 0px; pointer-events: none; background: linear-gradient(90deg,var(--paper),#fcfbf8bb 4%,transparent 20%); }
+.public-site.public-home-r5 .hero-art figcaption { position: absolute; right: 12px; bottom: 9px; color: rgb(38, 62, 88); background: rgba(252, 251, 248, 0.93); padding: 4px 7px; border-radius: 3px; font-size: 12px; z-index: 2; }
+.public-site.public-home-r5 .language-sticker { position: absolute; bottom: 42px; left: 28px; z-index: 2; display: flex; align-items: center; gap: 12px; background: rgb(255, 249, 233); color: var(--ink); padding: 14px 17px; border-radius: 4px; box-shadow: rgba(0, 0, 0, 0.12) 0px 6px 18px; transform: rotate(-5deg); pointer-events: none; }
+.public-site.public-home-r5 .language-sticker > span { font-size: 14px; line-height: 1.5; letter-spacing: 0.01em; }
+.public-site.public-home-r5 .language-sticker b { font-family: var(--display); font-size: 17px; font-weight: 600; }
+.public-site.public-home-r5 .smile-icon { width: 44px; height: 44px; padding: 7px; background: var(--mint); border-radius: 50%; transform: rotate(9deg); }
+.public-site.public-home-r5 .academy { position: relative; isolation: isolate; overflow: hidden; min-height: 324px; background: var(--navy); color: white; border-radius: 12px; }
+.public-site.public-home-r5 .academy-copy { position: relative; z-index: 2; padding: 31px 16px 28px 42px; width: 45%; }
+.public-site.public-home-r5 .academy h2 { font-size: 40px; line-height: 1.16; letter-spacing: -0.022em; }
+.public-site.public-home-r5 .status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; line-height: 1.4; padding: 6px 10px; border: 1px solid rgb(108, 145, 174); border-radius: 5px; margin: 13px 0px 14px; color: rgb(221, 245, 236); }
+.public-site.public-home-r5 .status::before { content: ""; width: 5px; height: 5px; flex: 0 0 auto; background: var(--mint); border-radius: 50%; }
+.public-site.public-home-r5 .academy-lead { font-size: 17px; max-width: 29ch; line-height: 1.5; color: rgb(228, 237, 245); }
+.public-site.public-home-r5 .planned { margin-top: 18px; }
+.public-site.public-home-r5 .planned small { display: block; font-size: 12px; color: rgb(181, 201, 223); margin-bottom: 8px; }
+.public-site.public-home-r5 .planned > div { display: flex; gap: 10px; flex-wrap: wrap; }
+.public-site.public-home-r5 .planned > div > span { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; padding: 9px 13px; border: 1px solid rgb(105, 133, 160); border-radius: 6px; color: rgb(244, 248, 255); }
+.public-site.public-home-r5 .planned .icon { width: 18px; height: 18px; color: var(--mint); }
+.public-site.public-home-r5 .academy-note { font-size: 12px; line-height: 1.5; margin-top: 15px; color: rgb(192, 209, 228); }
+.public-site.public-home-r5 .academy-art { position: absolute; inset: 0px 0px 0px 34%; z-index: 0; }
+.public-site.public-home-r5 .campus-photo { display: block; width: 100%; height: 100%; }
+.public-site.public-home-r5 .academy-art::after { content: ""; position: absolute; inset: 0px; background: linear-gradient(90deg,var(--navy) 0%,#071d3ac9 10%,#071d3a30 26%,transparent 42%); pointer-events: none; }
+.public-site.public-home-r5 .academy-art figcaption { position: absolute; right: 10px; bottom: 9px; z-index: 1; color: white; background: rgba(7, 29, 58, 0.85); border-radius: 3px; padding: 4px 6px; font-size: 12px; max-width: 95%; }
+.public-site.public-home-r5 .skills { padding-top: 32px; padding-bottom: 30px; }
+.public-site.public-home-r5 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 26px; margin-bottom: 25px; }
+.public-site.public-home-r5 .section-heading h2 { font-size: 31px; line-height: 1.18; max-width: 22ch; }
+.public-site.public-home-r5 .section-heading p { font-size: 14px; line-height: 1.5; color: rgb(55, 77, 101); }
+.public-site.public-home-r5 .section-heading p span { color: var(--muted); font-size: 12px; }
+.public-site.public-home-r5 .skill-list { list-style: none; margin: 0px; padding: 0px; display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 16px; }
+.public-site.public-home-r5 .skill-list li { display: flex; align-items: center; gap: 12px; min-width: 0px; }
+.public-site.public-home-r5 .skill-mark { width: 44px; height: 48px; flex: 0 0 auto; border-radius: 10px; display: grid; place-items: center; background: rgb(226, 243, 235); color: rgb(20, 101, 80); transform: rotate(-4deg); }
+.public-site.public-home-r5 .skill-mark .icon { width: 25px; height: 25px; transform: rotate(4deg); }
+.public-site.public-home-r5 .skill-list li:nth-child(2) .skill-mark { background: rgb(236, 231, 248); color: rgb(101, 76, 156); transform: rotate(3deg); }
+.public-site.public-home-r5 .skill-list li:nth-child(2) .icon { transform: rotate(-3deg); }
+.public-site.public-home-r5 .skill-list li:nth-child(3) .skill-mark { background: rgb(253, 232, 225); color: rgb(173, 76, 54); }
+.public-site.public-home-r5 .skill-list li:nth-child(4) .skill-mark { background: rgb(231, 239, 254); color: rgb(36, 92, 186); transform: rotate(3deg); }
+.public-site.public-home-r5 .skill-list li:nth-child(4) .icon { transform: rotate(-3deg); }
+.public-site.public-home-r5 .skill-list li:nth-child(5) .skill-mark { background: rgb(249, 238, 212); color: rgb(129, 93, 19); }
+.public-site.public-home-r5 .skill-list strong { display: block; font-size: 13px; line-height: 1.35; font-weight: 600; }
+.public-site.public-home-r5 .skill-list li > div > span { display: block; font-size: 12px; line-height: 1.4; margin-top: 4px; color: var(--muted); }
+.public-site.public-home-r5 .learning { display: grid; grid-template-columns: 2.15fr repeat(3, 1fr); gap: 14px; padding-bottom: 34px; align-items: start; }
+.public-site.public-home-r5 .learning article { border-radius: var(--radius); min-width: 0px; }
+.public-site.public-home-r5 .unit-one { position: relative; isolation: isolate; background: rgb(232, 239, 251); padding: 25px 24px; min-height: 267px; }
+.public-site.public-home-r5 .unit-one h2 { font-size: 29px; line-height: 1.13; max-width: 14ch; position: relative; z-index: 1; }
+.public-site.public-home-r5 .unit-one > div > p { font-size: 15px; line-height: 1.5; color: rgb(60, 82, 109); margin-top: 11px; }
+.public-site.public-home-r5 .practice-mark { position: absolute; width: 70px; height: 70px; right: 19px; top: 28px; transform: rotate(8deg); color: var(--coral); z-index: 0; }
+.public-site.public-home-r5 .sample { margin-top: 20px; position: relative; z-index: 1; }
+.public-site.public-home-r5 .sample summary { list-style: none; cursor: pointer; width: fit-content; font-size: 14px; min-height: 46px; }
+.public-site.public-home-r5 .sample summary::-webkit-details-marker { display: none; }
+.public-site.public-home-r5 .sample[open] summary .arrow { transform: rotate(90deg); }
+.public-site.public-home-r5 .sample > div { padding: 16px; background: white; border-radius: 8px; margin-top: 14px; }
+.public-site.public-home-r5 .sample > div p:first-child { font-family: var(--display); font-size: 28px; font-weight: 600; }
+.public-site.public-home-r5 .sample > div p:nth-child(2) { font-size: 16px; margin: 6px 0px; color: var(--muted); }
+.public-site.public-home-r5 .sample small { display: block; font-size: 12px; max-width: 35ch; }
+.public-site.public-home-r5 .route-label { display: block; color: var(--muted); font-size: 12px; margin-top: 12px; }
+.public-site.public-home-r5 code { font-family: Consolas, monospace; background: rgba(255, 255, 255, 0.75); padding: 2px 3px; font-size: 12px; }
+.public-site.public-home-r5 .service-card { padding: 25px 19px; background: rgb(240, 236, 229); min-height: 267px; display: flex; flex-direction: column; }
+.public-site.public-home-r5 .teachers { background: rgb(233, 241, 235); }
+.public-site.public-home-r5 .students { background: rgb(237, 240, 248); }
+.public-site.public-home-r5 .service-icon { width: 40px; height: 44px; display: flex; align-items: center; margin-bottom: 16px; color: rgb(94, 83, 67); }
+.public-site.public-home-r5 .teachers .service-icon { color: rgb(41, 101, 84); }
+.public-site.public-home-r5 .students .service-icon { color: rgb(49, 94, 175); }
+.public-site.public-home-r5 .service-icon .icon { width: 30px; height: 30px; }
+.public-site.public-home-r5 .service-card h2 { font-size: 19px; line-height: 1.25; margin-bottom: 10px; font-weight: 600; }
+.public-site.public-home-r5 .service-card > p { font-size: 15px; line-height: 1.5; color: rgb(65, 82, 104); margin-bottom: 17px; }
+.public-site.public-home-r5 .service-card details { margin-top: auto; }
+.public-site.public-home-r5 .service-card summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 7px; color: rgb(24, 78, 168); font-size: 12px; font-weight: 600; line-height: 1.4; cursor: pointer; list-style: none; }
+.public-site.public-home-r5 .service-card summary::-webkit-details-marker { display: none; }
+.public-site.public-home-r5 .service-card summary .arrow { width: 17px; }
+.public-site.public-home-r5 .service-card summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.public-site.public-home-r5 .service-card details[open] .arrow { transform: rotate(90deg); }
+.public-site.public-home-r5 .service-card details p { font-size: 14px; margin-top: 9px; line-height: 1.6; }
+.public-site.public-home-r5 .footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 23px; padding-bottom: 23px; border-top: 1px solid var(--line); background: white; }
+.public-site.public-home-r5 .footer-brand { display: flex; gap: 14px; align-items: center; }
+.public-site.public-home-r5 .footer img { width: 138px; }
+.public-site.public-home-r5 .footer-brand span { font-size: 12px; white-space: nowrap; color: var(--muted); }
+.public-site.public-home-r5 .footer > p { font-size: 12px; color: var(--muted); max-width: 300px; }
+.public-site.public-home-r5 .footer .text-link { font-size: 12px; white-space: nowrap; }
+.public-site.public-home-r5 .mobile-header { display: none; }
+.public-site.public-home-r5 .menu-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgb(165, 187, 210); border-radius: 8px; background: rgb(237, 243, 252); color: var(--ink); flex: 0 0 auto; }
+.public-site.public-home-r5 #mobile-menu { background: var(--navy); color: white; border: 0px; padding: 18px; margin: 0px; inset: 76px 16px auto auto; width: min(380px, -32px + 100vw); max-height: calc(100dvh - 96px); overflow-y: auto; border-radius: 12px; box-shadow: rgba(0, 0, 0, 0.19) 0px 12px 40px; scrollbar-width: thin; }
+.public-site.public-home-r5 #mobile-menu::backdrop, .public-site.public-home-r5 .notice-popover::backdrop { background: rgba(7, 22, 47, 0.4); }
+.public-site.public-home-r5 .menu-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.public-site.public-home-r5 .menu-heading strong { font-size: 16px; font-weight: 600; }
+.public-site.public-home-r5 #mobile-menu .account-actions { border-top: 1px solid rgb(53, 80, 108); padding-top: 18px; margin-top: 15px; }
+.public-site.public-home-r5 .notice-popover { position: fixed; inset: 0px; margin: auto; padding: 36px 28px; width: min(480px, -32px + 100vw); border: 0px; border-radius: 12px; box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 60px; color: var(--ink); background: var(--paper); }
+.public-site.public-home-r5 .notice-popover h2 { font-size: 28px; margin-top: 22px; margin-bottom: 14px; }
+.public-site.public-home-r5 .notice-popover p { font-size: 16px; }
+.public-site.public-home-r5 .close-notice { position: absolute; right: 10px; top: 10px; }
+@media (min-width: 1080px) {.public-site.public-home-r5 #mobile-menu:popover-open { display: none; }}
+@media (min-width: 1080px) and (max-width: 1250px) {.public-site.public-home-r5 { --space: 26px; }
+.public-site.public-home-r5 .hero { grid-template-columns: 47% 53%; }
+.public-site.public-home-r5 .hero-copy { padding-left: 30px; }
+.public-site.public-home-r5 h1 { font-size: 50px; }
+.public-site.public-home-r5 .hero-actions { gap: 14px; }
+.public-site.public-home-r5 .hero-purpose { font-size: 12px; }
+.public-site.public-home-r5 .academy-copy { width: 51%; padding-left: 30px; }
+.public-site.public-home-r5 .academy-art { left: 41%; }
+.public-site.public-home-r5 .academy h2 { font-size: 36px; }
+.public-site.public-home-r5 .section-heading h2 { font-size: 28px; }
+.public-site.public-home-r5 .section-heading p { max-width: 260px; font-size: 13px; }
+.public-site.public-home-r5 .skill-list { gap: 12px; }
+.public-site.public-home-r5 .skill-list li { align-items: flex-start; flex-direction: column; gap: 10px; }
+.public-site.public-home-r5 .skill-list strong { font-size: 14px; }
+.public-site.public-home-r5 .learning { grid-template-columns: 1.8fr repeat(3, 1fr); gap: 10px; }
+.public-site.public-home-r5 .service-card { padding: 23px 14px; }
+.public-site.public-home-r5 .service-card h2 { font-size: 17px; }
+.public-site.public-home-r5 .service-card > p { font-size: 14px; }
+.public-site.public-home-r5 .service-card summary { font-size: 12px; }
+.public-site.public-home-r5 .unit-one { padding: 24px 18px; }
+.public-site.public-home-r5 .unit-one h2 { font-size: 27px; }
+.public-site.public-home-r5 .practice-mark { width: 48px; height: 48px; right: 10px; top: 90px; }
+.public-site.public-home-r5 .footer-brand { flex-direction: column; align-items: flex-start; gap: 5px; }}
+@media (max-width: 1079px) {.public-site.public-home-r5 { --rail: 0px; --space: 28px; }
+.public-site.public-home-r5 .sidebar { display: none; }
+.public-site.public-home-r5 .mobile-header { display: flex; position: sticky; top: 0px; z-index: 40; align-items: center; justify-content: space-between; background: white; padding: 12px 24px; border-bottom: 1px solid var(--line); height: 76px; }
+.public-site.public-home-r5 .mobile-header .brand { padding: 0px; min-height: 0px; }
+.public-site.public-home-r5 .brand img { width: 178px; }
+.public-site.public-home-r5 main { margin: 0px; }
+.public-site.public-home-r5 .concept-bar { top: 76px; padding: 8px 24px; }
+.public-site.public-home-r5 .hero { grid-template-columns: 46% 54%; min-height: 440px; }
+.public-site.public-home-r5 .hero-copy { padding: 35px 12px 29px 28px; }
+.public-site.public-home-r5 h1 { font-size: 46px; }
+.public-site.public-home-r5 .lead { font-size: 16px; }
+.public-site.public-home-r5 .hero-art { min-height: 440px; }
+.public-site.public-home-r5 .hero-actions { gap: 12px; margin-top: 22px; }
+.public-site.public-home-r5 .hero-actions .button { font-size: 14px; padding: 12px 18px; }
+.public-site.public-home-r5 .hero-actions .text-link { font-size: 13px; }
+.public-site.public-home-r5 .hero-purpose { font-size: 12px; margin-top: 15px; }
+.public-site.public-home-r5 .language-sticker { padding: 12px; left: 20px; bottom: 38px; gap: 10px; }
+.public-site.public-home-r5 .language-sticker > span { font-size: 12px; }
+.public-site.public-home-r5 .language-sticker b { font-size: 15px; }
+.public-site.public-home-r5 .smile-icon { width: 38px; height: 38px; }
+.public-site.public-home-r5 .academy-copy { width: 50%; padding: 30px 18px 27px 28px; }
+.public-site.public-home-r5 .academy-art { left: 39%; }
+.public-site.public-home-r5 .academy h2 { font-size: 35px; }
+.public-site.public-home-r5 .academy-lead { font-size: 16px; }
+.public-site.public-home-r5 .status { font-size: 12px; }
+.public-site.public-home-r5 .planned > div > span { padding: 9px 12px; font-size: 14px; }
+.public-site.public-home-r5 .skills { padding-top: 30px; }
+.public-site.public-home-r5 .section-heading h2 { font-size: 28px; }
+.public-site.public-home-r5 .section-heading p { font-size: 13px; max-width: 260px; }
+.public-site.public-home-r5 .skill-list { gap: 16px; }
+.public-site.public-home-r5 .skill-list li { flex-direction: column; align-items: flex-start; gap: 11px; }
+.public-site.public-home-r5 .skill-list strong { font-size: 14px; }
+.public-site.public-home-r5 .skill-list li > div > span { font-size: 12px; }
+.public-site.public-home-r5 .learning { grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 16px; }
+.public-site.public-home-r5 .unit-one { grid-column: 1 / -1; min-height: 0px; display: grid; grid-template-columns: 1fr auto; column-gap: 28px; align-items: center; padding: 25px; }
+.public-site.public-home-r5 .unit-one h2 { font-size: 30px; }
+.public-site.public-home-r5 .unit-one h2 br { display: initial; }
+.public-site.public-home-r5 .unit-one h2 { max-width: 18ch; }
+.public-site.public-home-r5 .unit-one > div > p br { display: none; }
+.public-site.public-home-r5 .unit-one .sample { margin-top: 0px; max-width: 290px; }
+.public-site.public-home-r5 .unit-one .route-label { grid-column: 1 / -1; }
+.public-site.public-home-r5 .practice-mark { right: 39%; top: 70px; width: 50px; height: 50px; }
+.public-site.public-home-r5 .service-card { min-height: 245px; padding: 23px; }
+.public-site.public-home-r5 .service-card h2 { font-size: 20px; }
+.public-site.public-home-r5 .service-card summary { font-size: 13px; }
+.public-site.public-home-r5 .footer-brand { flex-direction: column; align-items: flex-start; gap: 8px; }
+.public-site.public-home-r5 .footer > p { max-width: 250px; }}
+@media (max-width: 700px) and (min-width: 601px) {.public-site.public-home-r5 .hero { grid-template-columns: 50% 50%; }
+.public-site.public-home-r5 h1 { font-size: 40px; }
+.public-site.public-home-r5 .hero-actions { gap: 6px; flex-direction: column; align-items: flex-start; }
+.public-site.public-home-r5 .hero-art { min-height: 460px; }
+.public-site.public-home-r5 .hero-purpose { max-width: 25ch; }
+.public-site.public-home-r5 .language-sticker { left: 14px; gap: 7px; padding: 10px; }
+.public-site.public-home-r5 .language-sticker b { font-size: 13px; }
+.public-site.public-home-r5 .smile-icon { width: 31px; height: 31px; }
+.public-site.public-home-r5 .academy-copy { width: 58%; }
+.public-site.public-home-r5 .academy-art { left: 49%; }
+.public-site.public-home-r5 .academy h2 { font-size: 32px; }
+.public-site.public-home-r5 .status { font-size: 12px; }
+.public-site.public-home-r5 .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+.public-site.public-home-r5 .skill-list strong { font-size: 12px; }
+.public-site.public-home-r5 .skill-list li > div > span { font-size: 12px; }
+.public-site.public-home-r5 .service-card { padding: 20px 14px; }
+.public-site.public-home-r5 .service-card h2 { font-size: 17px; }
+.public-site.public-home-r5 .practice-mark { display: none; }
+.public-site.public-home-r5 .footer-brand span { font-size: 12px; }}
+@media (max-width: 600px) {.public-site.public-home-r5 { --space: 22px; }
+.public-site.public-home-r5 .mobile-header { padding: 12px 20px; }
+.public-site.public-home-r5 .mobile-header .brand img { width: 171px; }
+.public-site.public-home-r5 .concept-bar { padding: 8px 20px; font-size: 12px; }
+.public-site.public-home-r5 .concept-bar span:last-child { display: none; }
+.public-site.public-home-r5 .hero { grid-template-columns: 1fr; min-height: 0px; }
+.public-site.public-home-r5 .hero-copy { padding: 34px 24px 26px; }
+.public-site.public-home-r5 h1 { font-size: 46px; line-height: 1.06; letter-spacing: -0.025em; }
+.public-site.public-home-r5 .lead { font-size: 17px; line-height: 1.55; margin-top: 19px; }
+.public-site.public-home-r5 .desktop-break { display: none; }
+.public-site.public-home-r5 .hero-actions { margin-top: 21px; gap: 20px; flex-wrap: wrap; }
+.public-site.public-home-r5 .hero-actions .button { padding: 13px 20px; font-size: 15px; }
+.public-site.public-home-r5 .hero-actions .text-link { font-size: 14px; }
+.public-site.public-home-r5 .hero-purpose { font-size: 12px; margin-top: 18px; }
+.public-site.public-home-r5 .hero-art { min-height: 0px; aspect-ratio: 1.5 / 1; }
+.public-site.public-home-r5 .hero-art > img { object-position: 57% 48%; }
+.public-site.public-home-r5 .hero-art::after { display: none; }
+.public-site.public-home-r5 .hero-art figcaption { font-size: 12px; bottom: 7px; right: 8px; }
+.public-site.public-home-r5 .language-sticker { left: 16px; bottom: 29px; padding: 10px 12px; gap: 10px; }
+.public-site.public-home-r5 .language-sticker > span { font-size: 12px; }
+.public-site.public-home-r5 .language-sticker b { font-size: 14px; }
+.public-site.public-home-r5 .smile-icon { width: 34px; height: 34px; padding: 5px; }
+.public-site.public-home-r5 .academy { border-radius: 0px; display: flex; flex-direction: column; }
+.public-site.public-home-r5 .academy-copy { order: 0; width: 100%; padding: 28px 24px; }
+.public-site.public-home-r5 .academy h2 { font-size: 36px; }
+.public-site.public-home-r5 .status { font-size: 12px; margin: 13px 0px 15px; padding: 6px 9px; }
+.public-site.public-home-r5 .academy-lead { font-size: 17px; max-width: 30ch; }
+.public-site.public-home-r5 .planned { margin-top: 19px; }
+.public-site.public-home-r5 .planned small { font-size: 12px; }
+.public-site.public-home-r5 .planned > div > span { font-size: 15px; padding: 10px 16px; }
+.public-site.public-home-r5 .academy-note { font-size: 12px; margin-top: 17px; }
+.public-site.public-home-r5 .academy-art { order: 1; position: relative; inset: auto; width: 100%; height: 238px; flex: 0 0 auto; }
+.public-site.public-home-r5 .academy-art::after { background: linear-gradient(0deg, rgba(7, 29, 58, 0.133), transparent 40%); }
+.public-site.public-home-r5 .academy-art figcaption { font-size: 12px; bottom: 8px; right: 8px; line-height: 1.5; max-width: 93%; }
+.public-site.public-home-r5 .skills { padding-top: 30px; padding-bottom: 29px; }
+.public-site.public-home-r5 .section-heading { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 25px; }
+.public-site.public-home-r5 .section-heading h2 { font-size: 30px; max-width: 16ch; }
+.public-site.public-home-r5 .section-heading p { font-size: 14px; max-width: none; }
+.public-site.public-home-r5 .section-heading p span { font-size: 12px; }
+.public-site.public-home-r5 .skill-list { grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 24px 12px; }
+.public-site.public-home-r5 .skill-list li { flex-direction: row; align-items: center; gap: 10px; }
+.public-site.public-home-r5 .skill-mark { width: 36px; height: 40px; border-radius: 8px; }
+.public-site.public-home-r5 .skill-mark .icon { width: 23px; height: 23px; }
+.public-site.public-home-r5 .skill-list strong { font-size: 12px; }
+.public-site.public-home-r5 .skill-list li > div > span { font-size: 12px; margin-top: 4px; }
+.public-site.public-home-r5 .learning { grid-template-columns: 1fr; gap: 14px; padding-bottom: 28px; }
+.public-site.public-home-r5 .unit-one { grid-column: auto; display: block; padding: 25px; min-height: 0px; }
+.public-site.public-home-r5 .unit-one h2 { font-size: 30px; max-width: 14ch; }
+.public-site.public-home-r5 .unit-one h2 br { display: initial; }
+.public-site.public-home-r5 .unit-one > div > p { font-size: 16px; max-width: 23ch; }
+.public-site.public-home-r5 .unit-one > div > p br { display: initial; }
+.public-site.public-home-r5 .unit-one .sample { margin-top: 22px; max-width: none; }
+.public-site.public-home-r5 .sample summary { font-size: 15px; }
+.public-site.public-home-r5 .practice-mark { width: 64px; height: 64px; top: 33px; right: 20px; }
+.public-site.public-home-r5 .route-label { font-size: 12px; }
+.public-site.public-home-r5 .service-card { min-height: 0px; padding: 22px; display: grid; grid-template-columns: 36px 1fr; column-gap: 15px; align-items: start; }
+.public-site.public-home-r5 .service-icon { grid-row: 1 / 3; width: 32px; height: 36px; margin: 0px; }
+.public-site.public-home-r5 .service-icon .icon { width: 28px; height: 28px; }
+.public-site.public-home-r5 .service-card h2 { font-size: 21px; margin-bottom: 6px; }
+.public-site.public-home-r5 .service-card > p { font-size: 16px; margin-bottom: 4px; }
+.public-site.public-home-r5 .service-card > p br { display: none; }
+.public-site.public-home-r5 .service-card details { grid-column: 2; margin-top: 6px; }
+.public-site.public-home-r5 .service-card summary { font-size: 13px; }
+.public-site.public-home-r5 .service-card details p { font-size: 15px; }
+.public-site.public-home-r5 .footer { flex-direction: column; align-items: flex-start; gap: 15px; padding-top: 25px; padding-bottom: 25px; }
+.public-site.public-home-r5 .footer-brand { flex-direction: row; align-items: center; gap: 15px; }
+.public-site.public-home-r5 .footer img { width: 144px; }
+.public-site.public-home-r5 .footer-brand span { font-size: 12px; }
+.public-site.public-home-r5 .footer > p { font-size: 12px; max-width: 35ch; }}
+@media (max-width: 350px) {.public-site.public-home-r5 h1 { font-size: 40px; }
+.public-site.public-home-r5 .hero-copy { padding: 29px 20px 24px; }
+.public-site.public-home-r5 .lead { font-size: 16px; }
+.public-site.public-home-r5 .hero-actions { gap: 12px; }
+.public-site.public-home-r5 .hero-actions .button { padding: 13px 17px; font-size: 14px; }
+.public-site.public-home-r5 .hero-actions .text-link { font-size: 12px; }
+.public-site.public-home-r5 .hero-purpose { font-size: 12px; }
+.public-site.public-home-r5 .language-sticker { padding: 7px 9px; left: 14px; bottom: 27px; }
+.public-site.public-home-r5 .language-sticker b { font-size: 12px; }
+.public-site.public-home-r5 .language-sticker > span { font-size: 12px; }
+.public-site.public-home-r5 .smile-icon { width: 30px; height: 30px; }
+.public-site.public-home-r5 .academy-copy { padding-left: 20px; padding-right: 20px; }
+.public-site.public-home-r5 .academy h2 { font-size: 32px; }
+.public-site.public-home-r5 .status { font-size: 12px; }
+.public-site.public-home-r5 .planned > div > span { padding: 10px 13px; }
+.public-site.public-home-r5 .academy-art { height: 215px; }
+.public-site.public-home-r5 .section-heading h2 { font-size: 28px; }
+.public-site.public-home-r5 .section-heading p { font-size: 13px; }
+.public-site.public-home-r5 .skill-list { gap: 22px 10px; }
+.public-site.public-home-r5 .skill-list li { flex-direction: column; align-items: flex-start; gap: 10px; }
+.public-site.public-home-r5 .skill-list strong { font-size: 13px; }
+.public-site.public-home-r5 .skill-list li > div > span { font-size: 12px; }
+.public-site.public-home-r5 .unit-one { padding: 23px 20px; }
+.public-site.public-home-r5 .unit-one h2 { font-size: 28px; }
+.public-site.public-home-r5 .practice-mark { width: 49px; height: 49px; right: 14px; top: 85px; }
+.public-site.public-home-r5 .footer-brand { gap: 11px; }
+.public-site.public-home-r5 .footer img { width: 135px; }
+.public-site.public-home-r5 .footer-brand span { font-size: 12px; }}
+@media (prefers-reduced-motion: reduce) {.public-site.public-home-r5 { scroll-behavior: auto; }
+.public-site.public-home-r5 * { transition: none !important; }}
+.public-site.public-home-r5 { min-height: 100vh; background: var(--paper); }
+.public-site.public-home-r5 > main { margin-left: var(--rail); width: auto; max-width: none; }
+.public-site.public-home-r5 .sample-link { margin-top: 20px; position: relative; z-index: 1; font-size: 14px; gap: 12px; }
+.public-site.public-home-r5 .service-link { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; color: rgb(24, 78, 168); font-size: 13px; font-weight: 600; margin-top: auto; }
+.public-site.public-home-r5 .service-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.public-site.public-home-r5 .service-card { position: relative; }
+.public-site.public-home-r5 .r5-planning-detail { position: absolute; right: 15px; top: 23px; width: 44px; height: 44px; object-fit: contain; }
+.public-site.public-home-r5 .public-footer { margin-left: var(--rail); color: var(--ink); min-height: 0px; }
+.public-site.public-home-r5 .footer-brand-block { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+.public-site.public-home-r5 .public-footer .brand-logo { width: 138px; }
+.public-site.public-home-r5 .public-footer a { color: rgb(24, 78, 168); }
+.public-site.public-home-r5 .public-footer > span { font-size: 12px; max-width: 340px; }
+.public-site.public-home-r5 .public-brand-logo-light { display: block; }
+.public-site.public-home-r5 .public-brand-logo-dark { display: none; }
+.public-site.public-home-r5 .public-brand { background: white; padding: 25px 18px; display: flex; min-height: 98px; }
+.public-site.public-home-r5 .public-header .public-brand-logo { width: 174px; }
+.public-site.public-home-r5 .public-nav a { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; padding: 12px; min-height: 48px; border-radius: 7px; color: rgb(229, 237, 246); line-height: 1.35; }
+.public-site.public-home-r5 .public-nav a .icon { color: rgb(164, 186, 211); }
+.public-site.public-home-r5 .public-nav a.current { background: rgb(25, 60, 98); color: rgb(193, 231, 255); }
+.public-site.public-home-r5 .public-nav a::after { display: none; }
+.public-site.public-home-r5 .public-header-actions { display: grid; gap: 10px; padding: 23px 20px; margin-top: auto; border-top: 1px solid rgb(53, 80, 108); }
+.public-site.public-home-r5 .public-header-actions .button { white-space: normal; width: 100%; border-radius: 8px; min-height: 48px; padding: 10px 12px; }
+.public-site.public-home-r5 .public-header-actions .button-primary { background: var(--mint); color: var(--navy); }
+.public-site.public-home-r5 .public-header-actions .button-secondary { background: transparent; border: 1px solid rgb(110, 135, 161); color: white; }
+.public-site.public-home-r5 .public-login-link { color: white; text-align: center; padding: 10px; min-height: 44px; }
+@media (min-width: 1080px) {.public-site.public-home-r5 { --rail: 208px; --public-rail-width: 208px; }
+.public-site.public-home-r5 > .public-header { position: fixed; inset: 0px auto 0px 0px; z-index: 80; width: 208px; height: 100dvh; min-height: 0px; display: flex; flex-direction: column; align-items: stretch; gap: 0px; overflow-y: auto; padding: 0px; border: 0px; background: var(--navy); color: white; }
+.public-site.public-home-r5 .public-nav { display: grid; gap: 4px; padding: 20px 12px 24px; }
+.public-site.public-home-r5 .public-mobile-menu { display: none; }
+.public-site.public-home-r5 .public-header-actions { display: grid; }
+.public-site.public-home-r5 .concept-bar { top: 0px; }}
+@media (max-width: 1079px) {.public-site.public-home-r5 { --rail: 0px; }
+.public-site.public-home-r5 > .public-header { position: sticky; inset: 0px 0px auto; z-index: 90; height: 76px; min-height: 76px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 24px; background: white; color: var(--ink); border-bottom: 1px solid var(--line); width: auto; overflow: visible; }
+.public-site.public-home-r5 .public-header .public-brand { padding: 0px; min-height: 0px; }
+.public-site.public-home-r5 > main, .public-site.public-home-r5 > .public-footer { margin-left: 0px; }
+.public-site.public-home-r5 .public-header > .public-nav, .public-site.public-home-r5 .public-header > .public-header-actions { display: none; }
+.public-site.public-home-r5 .public-mobile-menu { display: block; margin-left: auto; }
+.public-site.public-home-r5 .public-mobile-panel { z-index: 3; top: 100%; left: 0px; right: 0px; max-height: calc(100dvh - 76px); background: var(--navy); }
+.public-site.public-home-r5 .concept-bar { top: 76px; }
+.public-site.public-home-r5 .public-mobile-menu summary { width: 44px; height: 44px; }
+.public-site.public-home-r5 .public-mobile-account { display: flex; flex-wrap: wrap; }}
+@media (max-width: 600px) {.public-site.public-home-r5 .r5-planning-detail { width: 38px; height: 38px; top: 20px; }
+.public-site.public-home-r5 .service-link { grid-column: 2; margin-top: 6px; }
+.public-site.public-home-r5 .public-footer .footer-brand-block { gap: 12px; }
+.public-site.public-home-r5 .public-header { padding: 12px 20px; }
+.public-site.public-home-r5 .public-header .public-brand-logo { width: 171px; }}
+.public-site.public-home-r5 .button { border: 0px; box-shadow: none; flex: 0 0 auto; width: auto; }
+.public-site.public-home-r5 .hero-actions > .button { flex: 0 0 auto; min-width: 0px; width: auto; }
+.public-site.public-home-r5 .academy .status { background: transparent; color: rgb(221, 245, 236); border-color: rgb(108, 145, 174); }
+@media (min-width: 1080px) {.public-site.public-home-r5 { background: var(--navy); }}
+
+html{scroll-behavior:smooth;scroll-padding-top:8px}body{margin:0;background:#fcfbf8}body:has(dialog[open]){overflow:hidden}html{scrollbar-gutter:stable}button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e48242!important;outline-offset:4px}button{cursor:pointer}button[hidden]{display:none!important}button:disabled{cursor:default}
+.public-site.public-home-r5{--display:Bahnschrift,"Segoe UI",Arial,sans-serif;--body:"Segoe UI",Arial,sans-serif}
+.public-site.public-home-r5 .academy-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:61% 50%}
+.public-site.public-home-r5 .academy-art{overflow:hidden}
+.public-site.public-home-r5 .academy .status{width:fit-content;color:#b9f5df;border:1px solid #6895a7;padding:5px 10px;border-radius:20px;font-size:12px;letter-spacing:.015em}
+.public-site.public-home-r5 .academy-note{color:#d7e7f7;font-size:14px;line-height:1.55}
+.public-site.public-home-r5 .planned>div a{display:inline-flex;align-items:center;font-size:14px;padding:10px 14px;min-height:44px;border:1px solid #6985a0;border-radius:7px;color:#f4f8ff;text-decoration:none;transition:background .2s,transform .2s}
+.public-site.public-home-r5 .planned>div a span{display:inline-flex;align-items:center;gap:8px}
+.public-site.public-home-r5 .planned>div a:hover{background:#183c5b;transform:translateY(-2px)}
+html{scrollbar-gutter:auto}
+.public-site.public-home-r5 .unit-one p{max-width:215px;text-wrap:balance}
+.public-site.public-home-r5 .public-nav a{transition:background .22s,color .22s,transform .22s}
+.public-site.public-home-r5 .public-nav a.current{box-shadow:inset 3px 0 #9de8d1}
+.public-site.public-home-r5 .public-header{overflow-y:auto;scrollbar-width:thin}
+.public-site.public-home-r5 .skill-list li{position:relative;cursor:pointer;border-radius:12px}
+.public-site.public-home-r5 .skill-action{position:absolute;inset:0;display:block;width:100%;height:100%;background:transparent;padding:0;border:0;border-radius:12px}
+.public-site.public-home-r5 :is(.button,.service-link,.skill-mark,.skill-list strong,.text-link,.icon,.service-icon,.public-nav svg,.hero-art>img,.academy-art>img){transition:transform .28s cubic-bezier(.22,.7,.34,1),box-shadow .3s ease,background-color .2s,color .2s}
+.public-site.public-home-r5 .service-card,.public-site.public-home-r5 .unit-one{transition:transform .28s ease,box-shadow .26s ease}
+.public-site.public-home-r5 .hero-art>img,.public-site.public-home-r5 .academy-art>img{transition:transform 1.15s cubic-bezier(.15,.55,.3,1)}
+.public-site.public-home-r5 .hero{isolation:isolate}
+.public-site.public-home-r5 .hero-copy{z-index:3}
+.public-site.public-home-r5 .hero-art{overflow:hidden}
+.public-site.public-home-r5 .language-sticker{border-radius:8px;box-shadow:0 6px 18px #14294118}
+.public-site.public-home-r5 .hero-actions .primary{box-shadow:0 6px 16px #1046b221}
+.public-site.public-home-r5 .public-header-actions .button-primary{font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.public-site.public-home-r5 .text-link{color:#144fac}
+.public-site.public-home-r5 .sound{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:transparent;border:0;border-radius:10px;font:500 14px/1.3 var(--body);color:#e2eefb;padding:5px 8px;transition:background-color .2s}
+.sound[aria-pressed=true] .silence,.sound[aria-pressed=false] .waves,.short-sound{display:none}
+.public-home-r5 .sound[aria-pressed=true] svg{color:#a1e6ce}
+.public-site.public-home-r5 .sound:hover{background:#ffffff12}
+.public-site.public-home-r5 .public-mobile-menu[open] .public-mobile-panel{max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain}
+.public-site.public-home-r5 .public-mobile-panel nav a{min-height:44px;display:flex;align-items:center;gap:14px}
+.public-site.public-home-r5 .public-mobile-panel .button{width:100%;color:#0b2947;background:#a1e6ce}
+.public-site.public-home-r5 .public-mobile-account{display:block}
+.public-site.public-home-r5 .public-footer{font-size:14px}
+@media(min-width:1080px) and (max-height:715px){
+.public-site.public-home-r5 .public-brand{max-height:78px}
+.public-site.public-home-r5 .public-nav{padding-block:9px}
+.public-site.public-home-r5 .public-nav a{min-height:40px;padding-block:6px}
+.public-site.public-home-r5 .public-header-actions{padding-block:12px}
+}
+@media(max-width:1079px){
+html{scroll-padding-top:86px}
+.public-site.public-home-r5 .public-header{overflow:visible}
+.public-site.public-home-r5 .short-sound{display:flex;margin-left:auto}
+.public-site.public-home-r5 .short-sound .sound{width:44px;height:44px;background:#eff4fa;color:#173b67;border-radius:50%}
+.public-site.public-home-r5 .short-sound .sound svg{color:#173b67}
+.public-site.public-home-r5 .short-sound .sound span{display:none}
+.public-site.public-home-r5 .public-mobile-menu{margin-left:0}
+.public-site.public-home-r5 .public-mobile-menu summary{display:flex;align-items:center;justify-content:center}
+}
+@media(max-width:540px){
+.public-site.public-home-r5 .public-header{gap:7px;padding-inline:14px}
+.public-site.public-home-r5 .public-brand{max-width:calc(100vw - 138px)}
+.public-site.public-home-r5 .public-brand img{max-width:100%}
+.public-site.public-home-r5 .academy .academy-note br{display:none}
+.public-site.public-home-r5 .academy figcaption,.public-site.public-home-r5 .hero-art figcaption{font-size:10px;bottom:6px;right:7px}
+}
+@media(hover:hover) and (pointer:fine){
+.public-site.public-home-r5 .button:hover,.action:hover{transform:translateY(-2px);box-shadow:0 8px 18px #153d852b}
+.public-site.public-home-r5 .public-nav a:hover svg{transform:translateX(2px) scale(1.09)}
+.public-site.public-home-r5 .hero-art:hover img,.public-site.public-home-r5 .academy-art:hover img{transform:scale(1.025)}
+.public-site.public-home-r5 .button:hover svg{transform:translateX(4px)}
+.public-site.public-home-r5 .skill-list li:hover strong{color:var(--blue)}
+.public-site.public-home-r5 .skill-list li:hover .skill-mark,.public-site.public-home-r5 .service-card:hover .service-icon{transform:translateY(-4px) rotate(-5deg)}
+.public-site.public-home-r5 .service-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0e326310}
+.public-site.public-home-r5 .service-link:hover,.public-site.public-home-r5 .text-link:hover{transform:translateX(3px)}
+}
+.public-site.public-home-r5 :is(.button,.sound):active,.action:active,.choices button:active{transform:scale(.97)}
+#lesson{width:min(510px,calc(100vw - 28px));max-width:100%;max-height:90dvh;padding:0;border:0;border-radius:22px;color:#0b2342;background:#fcfbf8;box-shadow:0 30px 100px #06173342;font:16px/1.53 "Segoe UI",Arial,sans-serif;overscroll-behavior:contain}
+#lesson::backdrop{background:rgb(5 23 47 / .65);backdrop-filter:blur(4px)}
+.popup{padding:34px;position:relative}
+#lesson .close-x{position:absolute;right:16px;top:16px;display:grid;place-items:center;width:40px;height:40px;background:#e8eff6;color:#0b2342;border:none;border-radius:50%}
+#lesson .close-x:hover{background:#d9e8f9}
+#lesson .eyebrow{font:600 14px/1.2 "Segoe UI",sans-serif;color:#1456cd;margin:0 36px 12px 0}
+#lesson h2{color:#10233e;font:700 clamp(25px,4vw,32px)/1.14 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.03em;margin:0 20px 20px 0;outline:none}
+#lesson p,#lesson li{color:#354d65;margin-bottom:16px}
+#lesson ol{padding-left:22px}
+#lesson .phrase{color:#102f5b;font-size:21px;font-weight:600;line-height:1.4;margin:16px 0 20px}
+#lesson .tools{display:flex;flex-wrap:wrap;gap:10px}
+#lesson :is(.quiet,.action,.choices button){display:flex;align-items:center;justify-content:center;min-height:48px;line-height:1.35;font-size:16px;font-weight:600;border:1px solid transparent;padding:12px 17px;border-radius:11px;transition:background .2s,transform .16s ease,color .2s,border-color .2s}
+#lesson .action{background:#1456d9;color:#fff;gap:12px}
+#lesson .action:hover{background:#0d409f}
+#lesson .quiet{color:#1048aa;background:#e9f1fb}
+#lesson button:disabled{opacity:1}
+#lesson .meter{display:flex;gap:5px}
+#lesson .meter i{height:5px;background:#e3e9f0;border-radius:10px;flex:1}
+#lesson .meter .lit{background:#1961df}
+#lesson .choices{display:grid;gap:9px}
+#lesson .choices button{background:white;border-color:#d6e0ea;color:#11335e;justify-content:flex-start;gap:14px;text-align:left}
+#lesson .choices button span{font-size:13px;font-weight:600;display:grid;place-items:center;min-width:25px;height:25px;border:1px solid #d6e0ea;border-radius:7px}
+#lesson .choices button:enabled:hover{border-color:#2760d8;background:#eff5ff}
+#lesson .choices .correct{background:#def6eb;border-color:#59b494;color:#13543a}
+#lesson .choices .wrong{background:#ffede9;border-color:#de8573;color:#822e22}
+#lesson #feedback{margin:16px 0}
+#lesson #feedback:empty{margin:0}
+#lesson dl>div{display:grid;gap:6px;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid #dce5eb}
+#lesson dl{margin-bottom:20px}
+#lesson dd{margin:0;color:#465b71}
+#lesson dt{font-weight:600}
+#lesson details{border-bottom:1px solid #dce5eb;margin-bottom:12px}
+#lesson details:last-of-type{margin-bottom:22px}
+#lesson summary{cursor:pointer;font-weight:600;min-height:44px;padding-block:10px}
+@media(max-width:540px){.popup{padding:29px 20px 24px}#lesson .close-x{top:12px;right:12px}#lesson .tools button{flex:1 1 100%}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes unfold{from{transform:translateY(12px) scale(.98);opacity:.2}to{transform:none;opacity:1}}
+@keyframes note{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(prefers-reduced-motion:no-preference){
+.hero-copy>*{animation:rise .52s cubic-bezier(.2,.8,.2,1) backwards}
+.hero-copy .lead{animation-delay:.06s}.hero-copy .hero-actions{animation-delay:.12s}.hero-copy .hero-purpose{animation-delay:.18s}
+.public-home-r5 .language-sticker{animation:note 2.8s .7s ease-in-out 1}
+#lesson[open] .popup,.public-mobile-menu[open] .public-mobile-panel{animation:unfold .24s cubic-bezier(.21,.79,.24,1) both}
+}
+@media(prefers-reduced-motion:reduce){html,body,*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{body:has(#lesson[open]) #app,body:has(#lesson[open]) .skip-link,#lesson button{display:none!important}#lesson[open]{display:block;position:static;width:100%;max-height:none;overflow:visible;background:white;box-shadow:none}#lesson::backdrop{background:white}}
+
+.public-home-r5 :is(#home-purchases,#home-help){padding-block:clamp(24px,3vw,48px);background:#f6f9fd;color:#10233e;line-height:1.55;border-top:1px solid #dfe6f0}
+.public-home-r5 #home-help{background:#fff}
+.public-home-r5 :is(#home-purchases,#home-help) h2{color:#09264b;font-size:clamp(24px,2.4vw,36px);line-height:1.15;margin:0 0 .6em;letter-spacing:-.025em}
+.public-home-r5 :is(#home-purchases,#home-help) p{max-width:70ch;margin:0 0 12px}
+.public-home-r5 #home-help details{border-top:1px solid #dde4ee;padding:14px 0;max-width:72ch}
+.public-home-r5 #home-help summary,.public-home-r5 #home-purchases a{font-weight:650;color:#1357bd;cursor:pointer}
+.public-home-r5 #home-help details p{margin:9px 0 0}
+.public-home-r5 main [id^=home-]{scroll-margin-top:85px}
+.public-home-r5 img[data-full-image]{object-fit:cover}
+@media(min-width:1080px){.public-home-r5 main [id^=home-]{scroll-margin-top:24px}}
+@media print{.public-home-r5 #home-help,.public-home-r5 #home-purchases{display:none}}
+</style>
+<link rel="icon" href="assets/favicon-48-428f1a72e4.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-3b922e3243.png">
+<link rel="preload" as="image" href="assets/london-642c349551.webp" fetchpriority="high">
 </head>
 <body>
 <a class="skip-link" href="#main-content">К содержанию</a><div id="app"><div class="public-site public-home-r5"><header class="public-header">
     <a class="public-brand" href="#home" aria-label="Lingua Expert, главная">
-      <img class="brand-logo public-brand-logo public-brand-logo-light" src="assets/brand/logo-primary-horizontal-color.png" alt="" decoding="async">
-      <img class="brand-logo public-brand-logo public-brand-logo-dark" src="assets/brand/logo-horizontal-inverse-panel.png" alt="" decoding="async">
+      <img class="brand-logo public-brand-logo public-brand-logo-light" src="data:image/webp;base64,UklGRsoBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSJwAAAARV6CgbRsWF8XdiYgAU3+dF6CIAkDQeV/diByTmaxmJjMayWxWNK66HSCi/+nPogDygVlAbvtp6iMJ3JXHar8qAtBeiYOZEFwPZRW6OkYR37yubn9Zq2+kdmDpumrwqnF9WM3H1PRr29BLy0GdwZ/VvdeXi5eWg4Do3dXJyO/+z9phgGhfrr8QjMX6gaNiou40Ahzs7pyXA4ZC/gFWUDggCAEAAHAGAJ0BKhgAGAA/EXayUawnJKKoDVGAIglsAKwos0vmgDbQc9VpgG8RzAC8BM4ANolGKOVjf4OI427swAD9G6MHjJtAffLavVOJDVyoCxyx93VCQLi0ye+gFIwtN1gIwm3VTwN66PIlHQrXomq7RGgL7kV6DdJDIv0pQvxzGfUZodGDu8q/T/osCXYWI2FQ2tPy/8wiN9/23Kp519MdpSs34cH8d1/iiLbuv7//hDll5AMk5AW2FzTLT5vYp4XXqsIb7wKftEEbVycXDBkfpmDdzqOClKQE/l3OFrghfFV6GDM4RXtsYhlhhdMvjNhdLRpS5f1uPNbyVxm+hP+jBW9MG092f34AAA==" data-full-image="assets/logo-primary-horizontal-color-4ac338620c.png" alt="" decoding="async"><span class="brand-wordmark">Lingua Expert</span>
+      <img class="brand-logo public-brand-logo public-brand-logo-dark" src="data:image/webp;base64,UklGRsoBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSJwAAAARV6CgbRsWF8XdiYgAU3+dF6CIAkDQeV/diByTmaxmJjMayWxWNK66HSCi/+nPogDygVlAbvtp6iMJ3JXHar8qAtBeiYOZEFwPZRW6OkYR37yubn9Zq2+kdmDpumrwqnF9WM3H1PRr29BLy0GdwZ/VvdeXi5eWg4Do3dXJyO/+z9phgGhfrr8QjMX6gaNiou40Ahzs7pyXA4ZC/gFWUDggCAEAAHAGAJ0BKhgAGAA/EXayUawnJKKoDVGAIglsAKwos0vmgDbQc9VpgG8RzAC8BM4ANolGKOVjf4OI427swAD9G6MHjJtAffLavVOJDVyoCxyx93VCQLi0ye+gFIwtN1gIwm3VTwN66PIlHQrXomq7RGgL7kV6DdJDIv0pQvxzGfUZodGDu8q/T/osCXYWI2FQ2tPy/8wiN9/23Kp519MdpSs34cH8d1/iiLbuv7//hDll5AMk5AW2FzTLT5vYp4XXqsIb7wKftEEbVycXDBkfpmDdzqOClKQE/l3OFrghfFV6GDM4RXtsYhlhhdMvjNhdLRpS5f1uPNbyVxm+hP+jBW9MG092f34AAA==" data-full-image="assets/logo-horizontal-inverse-panel-bdfc2cba78.png" alt="" decoding="async">
     </a>
     <nav class="public-nav" aria-label="Разделы сайта"><a href="#home" class="current" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"></path></svg><span>Главная</span></a>
-<a href="#materials" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-2-10 1Zm0 0v16"></path></svg><span>Материалы</span></a>
+<a href="#home-materials"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-2-10 1Zm0 0v16"></path></svg><span>Материалы</span></a>
 <a href="#course-inside"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3Zm6 4 6 3-6 3Z"></path></svg><span>Курсы</span></a>
-<a href="#teacher" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 10v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8m0 3a5 5 0 0 1 5 5v1"></path></svg><span>Для учителей</span></a>
-<a href="#practice" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 10v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8m0 3a5 5 0 0 1 5 5v1"></path></svg><span>Для учеников</span></a>
+<a href="#home-teachers"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 10v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8m0 3a5 5 0 0 1 5 5v1"></path></svg><span>Для учителей</span></a>
+<a href="#home-students"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 10v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8m0 3a5 5 0 0 1 5 5v1"></path></svg><span>Для учеников</span></a>
 <a href="#academy-preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5Zm4 3v6l6 4 6-4v-6"></path></svg><span>Lingua Academy</span></a>
-<a href="#purchases" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v14H4Zm4 0V5a4 4 0 0 1 8 0v2"></path></svg><span>Покупки</span></a>
-<a href="#help" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v1M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20"></path></svg><span>Помощь</span></a></nav>
+<a href="#home-purchases"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v14H4Zm4 0V5a4 4 0 0 1 8 0v2"></path></svg><span>Покупки</span></a>
+<a href="#home-help"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v1M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20"></path></svg><span>Помощь</span></a></nav>
     <div class="public-header-actions"><a class="button button-primary" href="#practice" aria-haspopup="dialog">Пробный урок <span aria-hidden="true">→</span></a><button type="button" class="sound" aria-pressed="true" aria-label="Звуки нажатий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z"></path><path class="waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path><path class="silence" d="m16 9 6 6m0-6-6 6"></path></svg><span>Звук включён</span></button></div>
     <div class="short-sound"><button type="button" class="sound" aria-pressed="true" aria-label="Звуки нажатий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z"></path><path class="waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path><path class="silence" d="m16 9 6 6m0-6-6 6"></path></svg><span>Звук включён</span></button></div><details class="public-mobile-menu">
       <summary aria-label="Меню сайта"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><span class="sr-only">Меню сайта</span></summary>
       <div class="public-mobile-panel">
         <nav aria-label="Разделы сайта"><a href="#home" class="current" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"></path></svg><span>Главная</span></a>
-<a href="#materials" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-2-10 1Zm0 0v16"></path></svg><span>Материалы</span></a>
+<a href="#home-materials"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-2-10 1Zm0 0v16"></path></svg><span>Материалы</span></a>
 <a href="#course-inside"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3Zm6 4 6 3-6 3Z"></path></svg><span>Курсы</span></a>
-<a href="#teacher" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 10v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8m0 3a5 5 0 0 1 5 5v1"></path></svg><span>Для учителей</span></a>
-<a href="#practice" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 10v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8m0 3a5 5 0 0 1 5 5v1"></path></svg><span>Для учеников</span></a>
+<a href="#home-teachers"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 10v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8m0 3a5 5 0 0 1 5 5v1"></path></svg><span>Для учителей</span></a>
+<a href="#home-students"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 10v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8m0 3a5 5 0 0 1 5 5v1"></path></svg><span>Для учеников</span></a>
 <a href="#academy-preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5Zm4 3v6l6 4 6-4v-6"></path></svg><span>Lingua Academy</span></a>
-<a href="#purchases" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v14H4Zm4 0V5a4 4 0 0 1 8 0v2"></path></svg><span>Покупки</span></a>
-<a href="#help" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v1M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20"></path></svg><span>Помощь</span></a></nav>
+<a href="#home-purchases"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v14H4Zm4 0V5a4 4 0 0 1 8 0v2"></path></svg><span>Покупки</span></a>
+<a href="#home-help"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v1M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20"></path></svg><span>Помощь</span></a></nav>
         <div class="public-mobile-account"><a class="button button-primary" href="#practice" aria-haspopup="dialog">Пробный урок <span aria-hidden="true">→</span></a></div>
       </div>
     </details>
@@ -55,14 +659,14 @@
 <div class="hero-copy"><h1 id="hero-title">Английский<br>для твоего<br><em>будущего.</em></h1>
 <p class="lead">Курсы, материалы и практика<br class="desktop-break"> для учеников и учителей.</p>
 <div class="hero-actions"><a class="button primary" href="#course-inside">О курсах <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a class="text-link" href="#how-it-works">Как это работает</a></div><p class="hero-purpose">Для учёбы. Для общения. Для себя.</p></div>
-<figure class="hero-art"><img src="assets/london.webp" alt="Двое молодых людей вместе занимаются английским у Темзы на фоне Лондона. Сгенерированное изображение." width="1536" height="1024" fetchpriority="high"><div class="language-sticker" aria-hidden="true"><span lang="en">Small steps.<br><b>Real confidence.</b></span><svg class="smile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM8 9v1m8-1v1m-9 4c2 5 8 5 10 0"></path></svg></div><figcaption>Иллюстрация создана с помощью ИИ</figcaption></figure>
+<figure class="hero-art"><img src="data:image/webp;base64,UklGRjgGAABXRUJQVlA4ICwGAACQHwCdASp4AFAAPzWAs1UvKCSjNZveweAmiWwAsSYBWb6ykrfseIlJjwnlyXbMTdmskgXOv1mvizvQQV3vaHppGDpWH0/uC2m/pHgaZguuAAJaM1PcldeqUKmZxqGHK+4S09ZOqltlFw7P4wSwNN1sE2cqU8tzJm+zppgCfi0+I3OfyI/XrmV7Y+g/7Vlw86Wkf+KX+LssjoTFiGMn1gbGB1y7whR66Ft9oehoAzesHlBY6VJ8JZtjlIYDagUv83Z3k5CZeAZco7gmr8ZSWKm4h0qPWObS5D25etLKzs1+qWWCpRIH71/+IWLjSovLM4xAsZEbEj2cSTO4pTeRjvuSBvXR1gAA/u+38OqWnIWeIz6jZ3jaibwWysSH6izar6f672caaobaEVaoUC4a3T9TF9LlCJpS/Z7mJiqQvH9VPKmlZSXiPD1ae6gLQOtR6D3xu9rNiY9SyRjyBNQTImPQ2QLwNb6vTetk/MD1pgmZwvMdoopWIJvPOhopb9QnFsRVZZG+aF/pY+TL4QnVXfUjZa7qCx4eGwSaXtPfOd2Tv/pLSaUtjGXfOeUgniUOZ/dhZRPAWClU2+nAmkJTUfKOhWAKNJotG1auDbS3s8vKmgj5YUTNOZeHT4PpyYVdcmNF9PlSxkiskq17sICH2AuR32MqiXIw09JZM/Me6jpbIw+NvlzvPytHgE3oftS/aFlH6I4dfVgzVxkFYuRTxEWC76UqfGHlltPGtbRE+Qrt/e1UGlvozo0KKpIMX5pfUFYJS6mqrq+mrDdVjARkgRM7oTiv6I0++MnFQh0k/Q5fWYXAU8mB5CpXdyYTSi6DQe4bBmSTHYeCbeIqWG/e1ROs/geiGoZL3U6cE/brA82Tq6VOE9wfj8Ni0ywvv3cLhVobiQynw4VHnTnTGwVwLTKHrlugLUpf1l8qpSbQFNJN3hdfZEAOokhGo4zfHXr4egIq2Lu/lpdTKfphno09NqdMXeUBHCaUBHzinr63BAtlowd24gs2ts+ChKrMl4hZP09i45j8u9Jg+Mh3ul6mkAGeLs8degXoEHE/NrKqNv/rEkkEUQ7lcuO5+QPj8ODUdeTYKcp7MFLC/4sPjZG5Dv897e1dicuu+t5UgUwGNknWdhd/4omsXRqI5FaTm+ar+Zldl+dFVcR7xkq9RCbGz7OFHyyP8hTiG7YdwfRO9p3oxetqJQgnbhzsJCwLAkIlDY68/dJbXGtY8UmvpoBNvxhv24lPzoAEsw6KCVJ2hmuU39j9OLpFxxDRKg4leqKtM4nr1koYlQdL7F8ntNPGB3cPlALXpVbpUGoV5X6n7hmRSh2LW2VjvzuzPyb2ipPioAGHYx8DdA0jbQM3jpFuJbB9xq7zPuIVcgwUTXfpgzWDK4IlbP34CaOO1u35NohFGcz1BqcQOBCbNDHNDxYDM908IfC9WF5pH9i7Lkqkv2nMlGZ3UKSDVE4SQ79N+My9irLBNyRaEBsKRDMrCo0L3H7UnpoGIDy0IrpMPgMCIr0Za0SsuvIG4xE94dr3GxDNmcQLvuOCVRFsCMEvoQpuG21fxwMu4SWE0vmgOuvkoPVcQxZEvtEy+qTVrxrpFzNA+/r5V6PQDIWUeDg52uQ4NscuRaFAkBboqmMQESUepH7WDyL20s63p6z3IfdKSmBOkeW0/rCAiz+3IcSedDj/Kl7RmOepTc+Xy7j3y165xQTK9L6R0oRczt0TLqPhgA09mDC60hwk6e8+upkLgJ/reVbXfaP8BvsTx6DvOro9jDv2w2riVi6TIAYJyHvPIJuHDVV2ILYGQqNBDQSsCcMf0dWSqCchlwwjExMTkXHCYzIlAU9YD+PnGwLsvDpSD16GXA5c+jk8Rows8URu/a4PvGUNwifxDvpVZZxGsFLlBNA3YFkUGopUaMRpsJ31kbgBEZomFxAzckfTcWsXvX1+tGReJ9xcmTz0/7ZCsyW6JEackd51HiEyjW1/xFmxhMUI/EELF0+abicr+NbNISD85fSAkQFHiIKDjItumnsJJc+X7yHTZ1LEj4dyskOqjPzN79dtjQMJLZWLxg71NxOr4r9iwXDTM5gKBMGzGcuXm68fb8oluJpeY7l5sEOAAA==" data-full-image="assets/london-642c349551.webp" alt="Двое молодых людей вместе занимаются английским у Темзы на фоне Лондона. Сгенерированное изображение." width="1536" height="1024" fetchpriority="high"><div class="language-sticker" aria-hidden="true"><span lang="en">Small steps.<br><b>Real confidence.</b></span><svg class="smile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM8 9v1m8-1v1m-9 4c2 5 8 5 10 0"></path></svg></div></figure>
 </section>
 <section class="academy" id="academy-preview" aria-labelledby="academy-title">
-<figure class="academy-art"><img src="assets/academy.webp" width="1984" height="793" alt="Залитый солнцем двор будущей Академии" decoding="async"><figcaption>Концепция кампуса · ИИ-иллюстрация</figcaption></figure>
+<figure class="academy-art"><img src="data:image/webp;base64,UklGRlICAABXRUJQVlA4IEYCAACQDQCdASpkACgAP3Gqzlm0raojrbqqApAuCWZkeViJR9EtGudxHLIF0KsEFvwgUGL364r+T3C18O1Ldof78GgWYJmUQtRP4r6QkNykbbymKraLnMzZOKcxRTd4yKG1rTqdFyx9CYWrfc1+qmCkltRG0SpWbkAA/uyL+PA0LYVweV+Zd/ihA4xFKu9w1u/c8OePMkcnk/Z2JGuRDC6PWvAC/BrFzttoHidhIg2f3Inv8BnLNhMfzQzJPeXXot1QmseocUZsg4UBefHD8xm71SfOAYYtcTGCm/j7ofVMZPaUEEnkQ17ocxjBE/6CR8CBdwBvOJHxOOW8GCKY+8g15svCRzOecfADvvr4Zpz6R9CmViCvaKyEOgBeXD6wf5PD6QKeAm2SnkuawEALImNYkxoqU+TvwDu0yHq4hn1XpCJFd9lgYqepqmtZQChLRpDut7r5DF2M2EHXKj2PNXG2d7mFununLxxRgutsD1kKpUoT41n58+A5wJlwaYyOr0e0XPM0qRqhZ0GjMa/zMuaylfiFmhKgIj1bmGblxyhSpwRf/q9ltEwImrfXr97kiEJtWyO9TUUsv5Zj+g/ItXLZVbAn8k7iHgb/HtWJz4w7O5kA1MGYo4dw7VMYtNdRZNWreX/SOJbnm27uPipSabr3PvOfVUIEkSNM1fzb4pHj1aYlhIsW2yeqU8OzeziXCfZeqn9OruHPYtQnUazldG5B91uSTu1OWPLmNPqroY+PhLr3S9mBDOPVdZtGtu86/pNmnKWUR9pBAAA=" data-full-image="assets/academy-ba840753de.webp" width="1983" height="793" alt="Залитый солнцем двор будущей Академии" decoding="async"><figcaption>Концепция кампуса</figcaption></figure>
 <div class="academy-copy"><h2 id="academy-title">Lingua Academy</h2><p class="status">В разработке</p><p class="academy-lead">Виртуальный кампус для практики английского.</p><div class="planned"><small>Планируемые режимы</small><div><a href="#world" aria-haspopup="dialog"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20"></path></svg>Мир</span></a><a href="#map" aria-haspopup="dialog"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3Zm7-3v17m6-14v17"></path></svg>Карта курса</span></a></div></div><p class="academy-note">Пройдите от библиотеки до студии, знакомьтесь<br class="desktop-break"> с героями и тренируйте речь в диалогах.</p></div>
 </section>
 <section class="skills section" id="course-inside" aria-labelledby="course-title">
-<div class="section-heading"><h2 id="course-title">Английский. Ваш маршрут.</h2><p>От первых слов до своего проекта.<br><span>Выберите навык, который хотите развить.</span></p></div>
+<div class="section-heading"><h2 id="course-title">Английский. Ваш маршрут.</h2><p>Пробные задания. Полные курсы готовятся.<br><span>Выберите навык для занятия.</span></p></div>
 <ul class="skill-list">
 <li><div class="skill-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-2-10 1Zm0 0v16"></path></svg></div><div><strong>Словарный запас</strong><span>Слова в контексте</span></div><button type="button" class="skill-action" data-skill="0" aria-haspopup="dialog" aria-label="Словарный запас — открыть задание"></button></li><li><div class="skill-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13H2v7h4v-7Zm16 0h2v7h-4v-7Z"></path></svg></div><div><strong>Аудирование</strong><span>Слышать и понимать</span></div><button type="button" class="skill-action" data-skill="1" aria-haspopup="dialog" aria-label="Аудирование — открыть задание"></button></li><li><div class="skill-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8l-5 2 2-5A9 9 0 1 1 21 11ZM8 11h8"></path></svg></div><div><strong>Говорение</strong><span>Выражать свои мысли</span></div><button type="button" class="skill-action" data-skill="2" aria-haspopup="dialog" aria-label="Говорение — открыть задание"></button></li><li><div class="skill-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5ZM8 7h8m-8 4h8m-8 4h5"></path></svg></div><div><strong>Чтение</strong><span>Открывать новое</span></div><button type="button" class="skill-action" data-skill="3" aria-haspopup="dialog" aria-label="Чтение — открыть задание"></button></li><li><div class="skill-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 6-2 6-6 2 2-6Z"></path></svg></div><div><strong>Проекты</strong><span>Применять знания</span></div><button type="button" class="skill-action" data-skill="4" aria-haspopup="dialog" aria-label="Проекты — открыть задание"></button></li>
 </ul></section>
@@ -73,17 +677,17 @@
 <a class="button primary sample-link" href="#practice" aria-haspopup="dialog">Открыть пробный раздел <span aria-hidden="true">→</span></a>
 <small class="route-label">4 задания · Без регистрации</small>
 </article>
-<article id="home-materials" class="service-card materials"><div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-2-10 1Zm0 0v16"></path></svg></div><h2>Материалы</h2><p>Слова и фразы<br> для прогулки по городу.</p><a class="service-link" href="#materials" aria-haspopup="dialog">Открыть материалы <span aria-hidden="true">→</span></a></article>
-<article id="home-teachers" class="service-card teachers"><div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v13H3Zm9 13v6m-5 0 5-6 5 6M7 8h5m-5 4h9"></path></svg></div><h2>Для учителей</h2><p>План занятия<br> с работой в парах.</p><a class="service-link" href="#teacher" aria-haspopup="dialog">План урока <span aria-hidden="true">→</span></a></article>
-<article id="home-students" class="service-card students"><div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 6-2 6-6 2 2-6Z"></path></svg></div><h2>Для учеников</h2><p>Проверьте себя<br> в коротком диалоге.</p><a class="service-link" href="#practice" aria-haspopup="dialog">Начать практику <span aria-hidden="true">→</span></a></article>
+<article id="home-materials" class="service-card materials"><div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-2-10 1Zm0 0v16"></path></svg></div><h2>Материалы</h2><p>Пробные слова и фразы. Материалы к учебникам будут доступны в личном кабинете.</p><a class="service-link" href="#materials" aria-haspopup="dialog">Пробные материалы <span aria-hidden="true">→</span></a></article>
+<article id="home-teachers" class="service-card teachers"><div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v13H3Zm9 13v6m-5 0 5-6 5 6M7 8h5m-5 4h9"></path></svg></div><h2>Для учителей</h2><p>Пробный план занятия для работы в парах.</p><a class="service-link" href="#teacher" aria-haspopup="dialog">Пробный план урока <span aria-hidden="true">→</span></a></article>
+<article id="home-students" class="service-card students"><div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 6-2 6-6 2 2-6Z"></path></svg></div><h2>Для учеников</h2><p>Пробная практика: короткий диалог.</p><a class="service-link" href="#practice" aria-haspopup="dialog">Пробный урок <span aria-hidden="true">→</span></a></article>
 </section>
 
-</main><footer class="public-footer section footer">
+<section class="section" id="home-purchases" aria-labelledby="purchases-title"><h2 id="purchases-title">Покупки и доступ к учебникам</h2><p>После запуска личного кабинета покупатели смогут войти, активировать код и открыть папки с материалами своего учебника. Публичный доступ пока закрыт.</p><p>Сохраните код от продавца. Не публикуйте его в отзывах и открытом чате.</p><a class="text-link" href="#home-help">Как получить помощь →</a></section><section class="section" id="home-help" aria-labelledby="help-title"><h2 id="help-title">Помощь</h2><p>По вопросам заказа напишите продавцу в чате заказа. Пробный урок доступен без регистрации.</p><details><summary>Как сохранить пробные материалы?</summary><p>Откройте «Пробные материалы» и выберите «Распечатать», чтобы сохранить PDF.</p></details><details><summary>Как выключить звук?</summary><p>Нажмите на значок динамика. Настройка сохранится в браузере.</p></details></section></main><footer class="public-footer section footer">
     <div class="footer-brand-block">
-      <a class="footer-brand" href="#home" aria-label="Lingua Expert, главная"><img class="brand-logo footer-brand-logo" src="assets/brand/logo-primary-horizontal-color.png" alt="" decoding="async"></a>
+      <a class="footer-brand" href="#home" aria-label="Lingua Expert, главная"><img class="brand-logo footer-brand-logo" src="data:image/webp;base64,UklGRsoBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSJwAAAARV6CgbRsWF8XdiYgAU3+dF6CIAkDQeV/diByTmaxmJjMayWxWNK66HSCi/+nPogDygVlAbvtp6iMJ3JXHar8qAtBeiYOZEFwPZRW6OkYR37yubn9Zq2+kdmDpumrwqnF9WM3H1PRr29BLy0GdwZ/VvdeXi5eWg4Do3dXJyO/+z9phgGhfrr8QjMX6gaNiou40Ahzs7pyXA4ZC/gFWUDggCAEAAHAGAJ0BKhgAGAA/EXayUawnJKKoDVGAIglsAKwos0vmgDbQc9VpgG8RzAC8BM4ANolGKOVjf4OI427swAD9G6MHjJtAffLavVOJDVyoCxyx93VCQLi0ye+gFIwtN1gIwm3VTwN66PIlHQrXomq7RGgL7kV6DdJDIv0pQvxzGfUZodGDu8q/T/osCXYWI2FQ2tPy/8wiN9/23Kp519MdpSs34cH8d1/iiLbuv7//hDll5AMk5AW2FzTLT5vYp4XXqsIb7wKftEEbVycXDBkfpmDdzqOClKQE/l3OFrghfFV6GDM4RXtsYhlhhdMvjNhdLRpS5f1uPNbyVxm+hP+jBW9MG092f34AAA==" data-full-image="assets/logo-primary-horizontal-color-4ac338620c.png" alt="" decoding="async"><span class="brand-wordmark">Lingua Expert</span></a>
       <span>Английский для учёбы, общения и путешествий</span>
     </div>
-    <span><a href="#help" aria-haspopup="dialog">Помощь</a> · <a href="#home">Наверх ↑</a></span>
+    <span><a href="#home-help">Помощь</a> · <a href="#home">Наверх ↑</a></span>
   </footer></div></div>
 <dialog id="lesson" aria-labelledby="dialog-title">
 <div class="popup">
@@ -91,4 +695,145 @@
 <div id="inside"></div>
 </div>
 </dialog>
+<script>'use strict';
+(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const dlg=$('#lesson'),inside=$('#inside'),menu=$('.public-mobile-menu');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const chime=new Audio(); chime.preload='none'; chime.src='assets/tap-2231cbcabf.wav'; chime.volume=0.46;
+let sounds=true,previous=null,listen=null,quiz=null;
+try{sounds=localStorage.getItem('le:clicks')!=='off'}catch{}
+function paintSound(){
+ for(const button of all('.sound')){
+  button.setAttribute('aria-pressed',String(sounds));
+  button.title=sounds?'Выключить звуки нажатий':'Включить звуки нажатий';
+  button.querySelector('span').textContent=sounds?'Звук включён':'Звук выключен';
+ }
+}
+paintSound();
+function tick(){
+ if(!sounds)return;
+ try{chime.currentTime=0;void chime.play().catch(()=>{})}catch{}
+}
+const cards=[
+ ['Словарный запас','Как сказать «напротив музея»?','opposite the museum','Слово opposite указывает на место через дорогу или прямо напротив.'],
+ ['Аудирование','Услышьте маршрут','Turn left at the bridge.','Попробуйте записать фразу на слух, а затем откройте текст и сверьтесь с ним.'],
+ ['Говорение','Спросите дорогу','Excuse me, how do I get to the station?','Произнесите вопрос вслух. Попробуйте поменять station на museum или park.'],
+ ['Чтение','Куда идти дальше?','Walk past the café. The bookshop is on your right.','Пройдите мимо кафе. Книжный магазин будет справа.'],
+ ['Проекты','Составьте маршрут','Start at the park. Cross the bridge. Turn right.','Нарисуйте три знакомых места и напишите для друга маршрут на английском.']
+];
+const prompts=[
+ ['Выберите приветствие','___, could you help me?',['Goodbye','Excuse me','Thank you'],1,'Excuse me — так вежливо обращаются к незнакомому человеку.'],
+ ['Спросите дорогу','How do I ___ to the museum?',['get','take','walks'],0,'How do I get to…? — Как добраться до…?'],
+ ['Найдите поворот','Turn left after the bridge.',['Перед мостом направо','После моста направо','После моста налево'],2,'Left — налево. After the bridge — после моста.'],
+ ['Найдите музей','The museum is opposite the café.',['За кафе','Напротив кафе','Внутри кафе'],1,'Opposite означает «напротив». Вы у цели!']
+];
+const play='<button class="action" data-open="practice">Начать урок <span aria-hidden="true">→</span></button>';
+const text={
+ world:['Lingua Academy · В разработке','Мир Академии','<p>Представьте прогулку по кампусу. В кафе вы делаете заказ по-английски, в библиотеке ищете книгу, а на улице спрашиваете дорогу.</p><p>Пока мы готовим виртуальный мир, потренируйтесь находить дорогу по Лондону.</p>'+play],
+ map:['Lingua Academy · В разработке','Карта курса','<p>Каждый маршрут будет состоять из коротких занятий. Сначала вы познакомитесь с новыми словами, затем услышите их в диалоге и попробуете ответить сами.</p><p>Начните с шести фраз для прогулки по Лондону.</p><button class="action" data-open="materials">Открыть памятку →</button>'],
+ teacher:['Для учителей','Маршрут по Лондону','<p>Парная работа на 10 минут для уровня A1–A2.</p><ol><li><b>2 минуты.</b> Отметьте на доске мост, музей, кафе и парк. Повторите слова <i lang="en">left, right, opposite</i>.</li><li><b>5 минут.</b> Один ученик выбирает место и объясняет дорогу. Второй рисует маршрут и угадывает конечную точку. Затем ученики меняются ролями.</li><li><b>3 минуты.</b> Пройдите вместе короткий тест и обсудите сложные фразы.</li></ol><div class="tools">'+play+'<button class="quiet" data-print>Распечатать</button></div>'],
+ materials:['Материалы к уроку','Прогулка по Лондону','<p>Шесть фраз, которые помогут спросить дорогу и понять ответ.</p><dl>'+[['Excuse me','Извините'],['Where is the museum?','Где музей?'],['Go straight ahead','Идите прямо'],['Turn left','Поверните налево'],['Cross the bridge','Перейдите через мост'],['Opposite the café','Напротив кафе']].map(([a,b])=>'<div><dt lang="en">'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl><div class="tools">'+play+'<button class="quiet" data-print>Распечатать</button></div>'],
+};
+function silence(){if(listen){listen.pause();listen=null}}
+function panel(tag,title,body){
+ silence();
+ inside.innerHTML='<div class="eyebrow">'+tag+'</div><h2 id="dialog-title" tabindex="-1">'+title+'</h2>'+body;
+ if(!dlg.open){previous=document.activeElement;dlg.showModal()}
+ dlg.scrollTop=0;$('#dialog-title').focus({preventScroll:true});
+ if(!reduced.matches)inside.animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'});
+}
+function question(){
+ const [title,line,opts]=prompts[quiz.i];
+ panel('Лондон · '+(quiz.i+1)+' из 4',title,'<div class="meter" aria-hidden="true">'+prompts.map((_,i)=>'<i class="'+(i<=quiz.i?'lit':'')+'"></i>').join('')+'</div><p class="phrase" lang="en">'+line+'</p><div class="choices">'+opts.map((a,i)=>'<button data-answer="'+i+'"><span>'+(i+1)+'</span>'+a+'</button>').join('')+'</div><p id="feedback" aria-live="polite"></p><button class="action" data-next hidden>'+(quiz.i===3?'Мой результат':'Дальше')+' →</button>');
+}
+function answer(btn){
+ if(!quiz||quiz.done)return;
+ quiz.done=true;
+ const win=prompts[quiz.i][3],ok=Number(btn.dataset.answer)===win;
+ if(ok)quiz.points++;
+ for(const el of all('[data-answer]')){
+  el.disabled=true;if(+el.dataset.answer===win)el.classList.add('correct');else if(el===btn)el.classList.add('wrong');
+ }
+ $('#feedback').textContent=(ok?'Верно! ':'Правильный ответ — «'+prompts[quiz.i][2][win]+'». ')+prompts[quiz.i][4];
+ const next=$('[data-next]');next.hidden=false;next.focus({preventScroll:true});next.scrollIntoView({block:'nearest'});
+}
+function open(id){
+ if(id==='practice'){quiz={i:0,points:0,done:false};question();return}
+ if(text[id])panel(...text[id]);
+}
+function skill(i){
+ const [category,title,line,desc]=cards[i];
+ const phrase='<p class="phrase" lang="en">'+line+'</p>';
+ const audio=i===1?'<button class="quiet" data-hear>Прослушать фразу</button>':'';
+ panel(category,title,(i===1?audio+'<p>'+desc+'</p><details><summary>Показать текст</summary>'+phrase+'</details>':phrase+'<p>'+desc+'</p>')+play);
+}
+function hear(btn){
+ silence();listen=new Audio('assets/directions-69ed10cfb2.mp3');
+ const current=listen;let timer;const reset=()=>{clearTimeout(timer);btn.textContent='Прослушать ещё раз';btn.disabled=false};
+ btn.disabled=true;btn.textContent='Слушайте…';current.onended=reset;
+ const unavailable=()=>{if(listen!==current||!btn.isConnected)return;current.pause();reset();inside.querySelector('details').open=true};
+ current.onerror=unavailable;timer=setTimeout(unavailable,8000);
+ current.play().catch(unavailable);
+}
+document.addEventListener('click',e=>{
+ const hit=e.target.closest('button,a,summary');
+ if(menu.open&&(!menu.contains(e.target)||e.target.closest('a,button'))){menu.open=false;if(hit&&menu.contains(hit))menu.querySelector('summary').focus()}
+ if(!hit||hit.disabled)return;
+ if(hit.matches('.sound')){
+  sounds=!sounds;paintSound();try{localStorage.setItem('le:clicks',sounds?'on':'off')}catch{}
+ }
+ if(!hit.hasAttribute('data-hear'))tick();
+ if(hit.matches('.close-x'))dlg.close();
+ else if(hit.hasAttribute('data-hear'))hear(hit);
+ else if(hit.hasAttribute('data-print'))window.print();
+ else if(hit.hasAttribute('data-skill'))skill(+hit.dataset.skill);
+ else if(hit.hasAttribute('data-answer'))answer(hit);
+ else if(hit.hasAttribute('data-next')){
+  if(!quiz?.done)return;
+  quiz.i++;quiz.done=false;
+  if(quiz.i<prompts.length)question();
+  else panel('Урок завершён',quiz.points+' из 4','<p>'+(quiz.points===4?'Отлично! Вы нашли дорогу к музею.':'Ещё немного практики! Повторите фразы и пройдите маршрут снова.')+'</p><div class="tools"><button class="action" data-open="practice">Ещё раз</button><button class="quiet" data-open="materials">Повторить фразы</button></div>');
+ } else if(hit.dataset.open)open(hit.dataset.open);
+ else if(hit.matches('a')&&openable(hit.hash.slice(1))){e.preventDefault();open(hit.hash.slice(1))}
+});
+function openable(k){return k==='practice'||Object.hasOwn(text,k)}
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+dlg.addEventListener('close',()=>{silence();quiz=null;previous?.focus({preventScroll:true});if(openable(location.hash.slice(1)))history.replaceState(null,'',location.pathname)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+const hashOpen=()=>{const k=location.hash.slice(1);if(openable(k))open(k)};
+window.addEventListener('hashchange',hashOpen);hashOpen();
+let pending=false;
+function nav(){const ids=['home','academy-preview','course-inside','home-materials','home-teachers','home-students','home-purchases','home-help'];const hash=location.hash.slice(1);const current=ids.includes(hash)?hash:(ids.filter(id=>document.getElementById(id).getBoundingClientRect().top<=Math.max(112,innerHeight*.32)).at(-1)||'home');for(const a of all('.public-header nav a')){const yes=a.hash==='#'+current;a.classList.toggle('current',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}pending=false}nav();addEventListener('hashchange',nav);addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(nav)}},{passive:true});
+if(!reduced.matches&&'IntersectionObserver' in window){
+ const watch=new IntersectionObserver(list=>{for(const entry of list)if(entry.isIntersecting){
+   watch.unobserve(entry.target);
+   if(!reduced.matches&&entry.target.getBoundingClientRect().top>innerHeight*.56)entry.target.animate([{opacity:.3,transform:'translateY(13px)'},{opacity:1,transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.8,.2,1)'});
+ }},{threshold:.1});
+ all('.skill-list li,.service-card,.unit-one').forEach(el=>watch.observe(el))
+}
+
+// Keep the embedded previews until each full image has decoded.
+const pictures=new Map();
+async function refine(img) {
+ const src=img.dataset.fullImage;
+ if(!src) return;
+ try{
+  if(!pictures.has(src)){
+   const high=new Image();
+   high.fetchPriority=src.includes('london-')?'high':'auto';
+   high.src=src;
+   pictures.set(src,high.decode());
+  }
+  await pictures.get(src);
+  img.src=src;
+  img.removeAttribute('data-full-image');
+ }catch{pictures.delete(src)}
+}
+const sharpen=()=>all('img[data-full-image]').forEach(refine);
+sharpen();
+addEventListener('online',sharpen);
+addEventListener('pageshow',e=>{if(e.persisted)sharpen()});
+
+})();</script>
 </body></html>
